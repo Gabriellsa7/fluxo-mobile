@@ -168,8 +168,8 @@ uma API local, use o IP do computador na rede (ex.: `http://192.168.0.10:3000`).
 | Comando              | Descrição                                       |
 | -------------------- | ----------------------------------------------- |
 | `yarn start`         | Inicia o servidor de desenvolvimento do Expo    |
-| `yarn android`       | Inicia e abre no emulador/dispositivo Android   |
-| `yarn ios`           | Inicia e abre no simulador iOS                  |
+| `yarn android`       | Gera o development build e abre no Android      |
+| `yarn ios`           | Gera o development build e abre no simulador iOS |
 | `yarn web`           | Inicia e abre no navegador                      |
 | `yarn lint`          | Roda o ESLint                                   |
 | `npx tsc --noEmit`   | Verifica os tipos do TypeScript                 |
