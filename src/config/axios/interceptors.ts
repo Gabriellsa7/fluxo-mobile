@@ -2,8 +2,7 @@ import { AxiosError, AxiosResponse } from 'axios';
 
 import { ResponseMessage } from '@/interfaces';
 
-const DEFAULT_ERROR_MESSAGE =
-  'Aconteceu um erro inesperado, por favor tente novamente!';
+const DEFAULT_ERROR_MESSAGE = 'Aconteceu um erro inesperado, por favor tente novamente!';
 
 /**
  * Rotas que não devem disparar o fluxo de logout em 401/403.
@@ -22,9 +21,7 @@ export const setUnauthorizedHandler = (handler?: UnauthorizedHandler) => {
   unauthorizedHandler = handler;
 };
 
-export const handleSuccessResponse = async (
-  response: AxiosResponse,
-): Promise<AxiosResponse> => {
+export const handleSuccessResponse = async (response: AxiosResponse): Promise<AxiosResponse> => {
   const { data } = response;
 
   if (data?.errors) {
@@ -36,9 +33,7 @@ export const handleSuccessResponse = async (
   return response;
 };
 
-export const handleErrorResponse = async (
-  error: AxiosError,
-): Promise<AxiosResponse> => {
+export const handleErrorResponse = async (error: AxiosError): Promise<AxiosResponse> => {
   if (error.response) {
     const data = error.response.data as ResponseMessage | undefined;
     const status = error.response.status;

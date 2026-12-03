@@ -9,9 +9,7 @@ export const httpClient = axios.create({
 });
 
 export const setTokenHttpClient = (newToken?: string) => {
-  httpClient.defaults.headers.common.Authorization = newToken
-    ? `Bearer ${newToken}`
-    : undefined;
+  httpClient.defaults.headers.common.Authorization = newToken ? `Bearer ${newToken}` : undefined;
 };
 
 httpClient.interceptors.response.use(handleSuccessResponse, handleErrorResponse);

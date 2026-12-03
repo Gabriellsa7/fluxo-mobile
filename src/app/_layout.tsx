@@ -1,10 +1,10 @@
-import "@/global.css";
-import "@/config/zod";
+import '@/global.css';
+import '@/config/zod';
 
-import { Stack } from "expo-router";
+import { Stack } from 'expo-router';
 
-import { AdditionalProviders } from "@/components/additional-providers";
-import { colors } from "@/constants/colors";
+import { AdditionalProviders } from '@/components/additional-providers';
+import { colors } from '@/constants/colors';
 
 export default function RootLayout() {
   return (
