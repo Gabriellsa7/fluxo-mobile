@@ -1,6 +1,7 @@
 import LoginForm from '@/features/login-form/login-form';
 import { Image } from 'expo-image';
-import { KeyboardAvoidingView, ScrollView, Text, View } from 'react-native';
+import { Link } from 'expo-router';
+import { KeyboardAvoidingView, Pressable, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 const logo = require('../../assets/images/logo/logo.png');
@@ -25,6 +26,15 @@ export default function Login() {
           </View>
 
           <LoginForm />
+
+          <View className="mt-6 flex-row items-center justify-center">
+            <Text className="text-sm text-textSecondary">Não tem uma conta? </Text>
+            <Link href="/signup" replace asChild>
+              <Pressable hitSlop={8}>
+                <Text className="text-sm font-semibold text-textPrimary">Criar conta</Text>
+              </Pressable>
+            </Link>
+          </View>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
