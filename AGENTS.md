@@ -39,3 +39,13 @@ Docs: https://docs.expo.dev/eas/index.md
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
 - Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+
+## Git & Pull Request Workflow
+
+Follow this flow for every change pushed to GitHub:
+
+1. Never commit directly to `main` or `master`. Create a branch from `main` named `<type>/<short-description>` (e.g. `feat/setup-react-query`, `fix/login-crash`).
+2. Split the work into commits by responsibility — one concern per commit (e.g. a dependency/config setup, a feature, a refactor), each with its own `package.json`/`yarn.lock` changes.
+3. Use Conventional Commits in English: `feat:`, `fix:`, `chore:`, `refactor:`, `docs:`, `test:`, `style:`.
+4. Run lint and typecheck before pushing.
+5. Push the branch and open a Pull Request targeting `main`, with title and description in English. The description should include a summary, the list of changes, and how to test.
