@@ -1,4 +1,5 @@
 import "@/global.css";
+import "@/config/zod";
 
 import { Stack } from "expo-router";
 
