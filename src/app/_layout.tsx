@@ -1,5 +1,13 @@
-import { Stack } from "expo-router";
+import '@/global.css';
+
+import { Stack } from 'expo-router';
+
+import { AdditionalProviders } from '@/components/additional-providers';
 
 export default function RootLayout() {
-  return <Stack />;
+  return (
+    <AdditionalProviders>
+      <Stack />
+    </AdditionalProviders>
+  );
 }
