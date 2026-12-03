@@ -1,413 +1,433 @@
-# Fluxo
+<div align="center">
 
-[![CI](https://github.com/lucasSlv/fluxo/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasSlv/fluxo/actions/workflows/ci.yml)
-[![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-black.svg)](LICENSE)
-![Next.js 16](https://img.shields.io/badge/Next.js-16-black)
-![MongoDB](https://img.shields.io/badge/MongoDB-8-green)
+# 📱 Fluxo Mobile
 
-**Gestão financeira pessoal completa** — receitas, despesas, contas, cartões de crédito, dívidas, limites de gastos,
-recorrências, objetivos, caixinhas, investimentos, calendário e relatórios com insights automáticos, em uma interface minimalista
-inspirada em dashboards SaaS premium.
+**O app mobile do [Fluxo](https://github.com/Gabriellsa7/fluxo): gestão financeira pessoal na palma da mão.**
 
-Não é um protótipo: todos os dados são persistidos no MongoDB, com autenticação real, regras de negócio no servidor,
-validação em todas as entradas e testes automatizados dos fluxos financeiros.
+![Expo SDK 58](https://img.shields.io/badge/Expo-SDK%2058-000020?logo=expo&logoColor=white)
+![React Native 0.88](https://img.shields.io/badge/React%20Native-0.88-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
+![NativeWind](https://img.shields.io/badge/NativeWind-4-38BDF8?logo=tailwindcss&logoColor=white)
+![TanStack Query](https://img.shields.io/badge/TanStack%20Query-5-FF4154?logo=reactquery&logoColor=white)
+![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-black.svg)
+
+</div>
+
+---
+
+## Sobre o projeto
+
+O **Fluxo** é uma aplicação completa de gestão financeira pessoal. Ela reúne receitas, despesas, contas, cartões de
+crédito, dívidas, limites de gastos, recorrências, objetivos, caixinhas, investimentos, calendário e relatórios com
+insights automáticos.
+
+O **Fluxo Mobile** é a versão para **Android e iOS** desse projeto, construída com **Expo** e **React Native**. A ideia
+é oferecer, no celular, a mesma experiência minimalista da versão web: registrar uma movimentação em segundos,
+acompanhar o saldo e receber os vencimentos sem abrir o computador.
+
+| Projeto             | Repositório                                                   | Stack principal                         |
+| ------------------- | ------------------------------------------------------------- | --------------------------------------- |
+| 🌐 **Fluxo (web)**  | [Gabriellsa7/fluxo](https://github.com/Gabriellsa7/fluxo)     | Next.js 16, MongoDB, Tailwind CSS 4     |
+| 📱 **Fluxo Mobile** | [Gabriellsa7/fluxo-mobile](https://github.com/Gabriellsa7/fluxo-mobile) | Expo SDK 58, React Native, NativeWind |
+
+> [!NOTE]
+> **Status: em desenvolvimento inicial.** A base do app já está pronta: navegação, cliente HTTP, cache de dados e
+> estilização. As telas e funcionalidades estão sendo construídas, e o progresso de cada módulo está no
+> [Roadmap](#roadmap).
 
 ---
 
 ## Sumário
 
-- [Funcionalidades](#funcionalidades)
+- [Sobre o projeto](#sobre-o-projeto)
+- [Funcionalidades planejadas](#funcionalidades-planejadas)
 - [Stack](#stack)
-- [Início rápido com Docker](#início-rápido-com-docker)
-- [Desenvolvimento local](#desenvolvimento-local)
+- [Pré-requisitos](#pré-requisitos)
+- [Como rodar](#como-rodar)
 - [Variáveis de ambiente](#variáveis-de-ambiente)
 - [Scripts](#scripts)
 - [Arquitetura](#arquitetura)
-- [Modelo de dados](#modelo-de-dados)
-- [Regras de contabilização](#regras-de-contabilização)
-- [Segurança](#segurança)
-- [Testes](#testes)
-- [API (Route Handlers)](#api-route-handlers)
-- [Decisões de produto](#decisões-de-produto)
-- [Deploy](#deploy)
+- [Padrões de código](#padrões-de-código)
+- [Build e distribuição (EAS)](#build-e-distribuição-eas)
 - [Roadmap](#roadmap)
 - [Contribuindo](#contribuindo)
 - [Licença](#licença)
 
 ---
 
-## Funcionalidades
+## Funcionalidades planejadas
 
-| Módulo                 | O que oferece                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Dashboard**          | Saldo disponível e previsto, receitas, despesas e resultado do período (com comparação ao período anterior), % da renda comprometida, dívidas e faturas em aberto, total em caixinhas, patrimônio líquido, evolução do saldo em 12 meses, receitas × despesas, despesas por categoria e % da renda, evolução dos gastos, próximos vencimentos (com botão Pagar/Receber), contas atrasadas, alertas de limite, recorrências, parcelas futuras, objetivos e insights. Filtro por **mês, ano ou período personalizado**.                   |
-| **Movimentações**      | Receitas, despesas e transferências com descrição, valor, categoria/subcategoria, data, vencimento, conta, forma de pagamento, status (pendente/pago, atraso calculado), natureza (fixa/variável), observações e **anexos** (PDF/imagens). Listagem paginada agrupada por dia, abas (receitas, despesas, transferências, a pagar/receber, atrasadas), busca, filtros por período, categoria, conta, cartão, status, natureza e faixa de valor, ordenação por data/valor, exportação CSV e **histórico de alterações** por movimentação. |
-| **Contas e carteiras** | Conta corrente, poupança, dinheiro, carteira digital e investimentos; saldo inicial, saldo calculado, transferências entre contas, **extrato** por período com saldo acumulado, arquivamento preservando histórico.                                                                                                                                                                                                                                                                                                                     |
-| **Categorias**         | Categorias padrão criadas no cadastro, categorias personalizadas com ícone e cor, subcategorias (1 nível), arquivamento automático quando já há uso.                                                                                                                                                                                                                                                                                                                                                                                    |
-| **Limites mensais**    | Limite por categoria **independente para cada mês**, gasto atual (somando subcategorias e compras no cartão), disponível, barras de progresso e alertas configuráveis em 50/75/90/100%. Cópia dos limites do mês anterior.                                                                                                                                                                                                                                                                                                              |
-| **Recorrências**       | Semanal, mensal, trimestral, semestral e anual; dia de vencimento, data inicial/final, pausar/retomar/cancelar. Cobrança em uma **conta** (boleto, débito, Pix…) ou no **cartão de crédito** (assinaturas como academia e streaming entram sozinhas na fatura de cada mês). Cada ocorrência é uma movimentação própria: pagar, alterar só uma, alterar todas as próximas, cancelar uma, histórico de pagamentos. Geração **idempotente**.                                                                                               |
-| **Cartões de crédito** | Limite total e disponível, dia de fechamento e vencimento, cor. Compras à vista ou **parceladas** (editáveis: valor, data, parcelas, cartão e categoria são recalculados em todas as parcelas), faturas abertas/fechadas/vencidas/pagas derivadas automaticamente, pagamento (total ou parcial) e estorno de fatura, parcelas futuras.                                                                                                                                                                                                  |
-| **Dívidas**            | Empréstimos, financiamentos, compras parceladas, dívidas pessoais e acordos; valor total, pago, saldo devedor, parcelas, juros, parcelas já pagas antes do cadastro, pagamento de parcelas, **amortização extra** (reduz prazo), atrasos, previsão de quitação e comprometimento mensal.                                                                                                                                                                                                                                                |
-| **Objetivos**          | Valor desejado e acumulado, datas, prioridade, categoria, status, barra/anel de progresso, aporte mensal necessário e **previsão de conclusão baseada no ritmo real de aportes**. Pode ser vinculado a uma caixinha ou receber aportes manuais.                                                                                                                                                                                                                                                                                         |
-| **Caixinhas**          | Reservas independentes com meta, **saldo inicial** (para cadastrar uma reserva que já existia), depósitos e resgates a partir de contas, histórico e estorno. Movimentações de caixinha **não contam como receita/despesa**.                                                                                                                                                                                                                                                                                                            |
-| **Investimentos**      | Cadastro manual de posições em renda fixa, Tesouro Direto, ações, fundos, FIIs, cripto e previdência. A carteira resume valor aplicado, valor atual e rentabilidade das posições ativas. Para ações e FIIs, informe ticker, quantidade e preço médio para comparar a compra com a **cotação da brapi**.                                                                                                                                                                                                                                 |
-| **Calendário**         | Grade mensal (lista no mobile) com contas a vencer, pagas e atrasadas, receitas previstas e recebidas, faturas, parcelas de cartão, parcelas de dívida e recorrências, com cores e legenda por tipo/status.                                                                                                                                                                                                                                                                                                                             |
-| **Relatórios**         | Resultado financeiro, taxa de economia, evolução patrimonial, maiores e menores gastos, comparativo mensal por categoria, fixos × variáveis, recorrentes, gastos extraordinários, previsão dos próximos 3 meses, comprometimento da renda, dívidas e projeção de quitação, evolução dos objetivos e **inteligência financeira**. Exportação **CSV** (movimentações e resumo) e **PDF** (impressão otimizada).                                                                                                                           |
-| **Configurações**      | Dados pessoais, alteração de senha (encerra as outras sessões), moeda (BRL padrão), formato de data, fuso horário, limiares de alerta, antecedência de avisos de vencimento, gerenciamento de sessões ativas e **exclusão definitiva da conta** (apaga todo o histórico, com senha e confirmação).                                                                                                                                                                                                                                      |
+O app vai seguir os mesmos módulos e regras de negócio do [Fluxo web](https://github.com/Gabriellsa7/fluxo), com a
+interface pensada para o celular.
 
-Interface responsiva (desktop e mobile, com navegação inferior e botão rápido de "nova movimentação"), botão global de
-nova movimentação, busca no topo e contador de alertas.
+| Módulo                    | O que vai oferecer no app                                                                         |
+| ------------------------- | ------------------------------------------------------------------------------------------------- |
+| 🏠 **Dashboard**          | Saldo disponível e previsto, resultado do período, próximos vencimentos, alertas e insights.      |
+| 💸 **Movimentações**      | Receitas, despesas e transferências com cadastro rápido, filtros, busca e anexo de comprovantes pela câmera. |
+| 🏦 **Contas e carteiras** | Saldo de cada conta, extrato por período e transferências entre contas.                           |
+| 🏷️ **Categorias**         | Categorias e subcategorias com ícone e cor.                                                       |
+| 📊 **Limites mensais**    | Limite por categoria, com barras de progresso e alertas de 50/75/90/100%.                         |
+| 🔁 **Recorrências**       | Contas fixas e assinaturas, cobradas em conta ou no cartão de crédito.                            |
+| 💳 **Cartões de crédito** | Limite disponível, faturas, compras parceladas e pagamento da fatura.                             |
+| 📉 **Dívidas**            | Empréstimos e financiamentos, com pagamento de parcelas, amortização e previsão de quitação.      |
+| 🎯 **Objetivos**          | Metas com progresso, aporte mensal necessário e previsão de conclusão.                            |
+| 🐷 **Caixinhas**          | Reservas com depósitos e resgates, sem contar como receita ou despesa.                            |
+| 📈 **Investimentos**      | Carteira com valor aplicado, valor atual e rentabilidade.                                         |
+| 📅 **Calendário**         | Contas a vencer, pagas e atrasadas, faturas e parcelas do mês.                                    |
+| 📑 **Relatórios**         | Resultado financeiro, evolução patrimonial, gastos por categoria e previsões.                     |
+| ⚙️ **Configurações**      | Perfil, senha, preferências, sessões ativas e exclusão da conta.                                  |
+
+**Recursos nativos previstos:** login com biometria, notificações push de vencimentos, câmera para comprovantes,
+modo escuro automático e suporte offline para consultas recentes.
 
 ---
 
 ## Stack
 
-| Camada       | Tecnologia                                                                            |
-| ------------ | ------------------------------------------------------------------------------------- |
-| Framework    | **Next.js 16** (App Router, Server Components, Server Actions, Route Handlers, Proxy) |
-| UI           | **React 19**, **TypeScript**, **Tailwind CSS 4**, lucide-react, Recharts              |
-| Banco        | **MongoDB** com **Mongoose 9** (GridFS para anexos)                                   |
-| Validação    | **Zod 4** (no servidor, para toda entrada)                                            |
-| Autenticação | E-mail + senha, **Argon2id** (`@node-rs/argon2`), sessões persistidas no MongoDB      |
-| Testes       | **Vitest** + **mongodb-memory-server**                                                |
+| Camada            | Tecnologia                                                                         |
+| ----------------- | ---------------------------------------------------------------------------------- |
+| Framework         | **Expo SDK 58** com **React Native 0.88** e **React 19** (React Compiler ativo)    |
+| Linguagem         | **TypeScript** em modo `strict`                                                    |
+| Navegação         | **Expo Router** (rotas baseadas em arquivos dentro de `src/app/`, rotas tipadas)  |
+| Estilização       | **NativeWind 4** (Tailwind CSS 3 com `className` em componentes nativos)          |
+| Dados do servidor | **TanStack Query 5** (cache, revalidação, mutations e scroll infinito)            |
+| HTTP              | **Axios** com interceptors de resposta e de erro                                   |
+| Animações         | **React Native Reanimated 4**                                                      |
+| Qualidade         | **ESLint** (`eslint-config-expo`) e verificação de tipos com `tsc`                 |
+| Build e deploy    | **EAS Build**, **EAS Submit** e **EAS Update** (atualizações over-the-air)         |
 
 ---
 
-## Início rápido com Docker
+## Pré-requisitos
 
-A forma mais simples de usar: só precisa do [Docker](https://docs.docker.com/get-docker/) (com Compose).
+- **Node.js 20+** (recomendado: a versão LTS mais recente)
+- **Yarn 1.x** (o projeto usa `yarn.lock`)
+- Um destes ambientes para rodar o app:
+  - 📲 **Expo Go** ou um **development build** instalado no seu celular, para testar no aparelho;
+  - 🤖 **Android Studio**, para usar um emulador Android;
+  - 🍎 **Xcode** (só no macOS), para usar o simulador de iOS.
 
-```bash
-git clone https://github.com/lucasSlv/fluxo.git
-cd fluxo
-docker compose up -d --build
-```
-
-Acesse [http://localhost:3000](http://localhost:3000), crie sua conta em **/register** e cadastre suas contas com o saldo atual.
-
-O `docker-compose.yml` sobe dois serviços:
-
-| Serviço | Imagem                | Porta   | Observação                                                           |
-| ------- | --------------------- | ------- | -------------------------------------------------------------------- |
-| `mongo` | `mongo:8`             | `27017` | dados persistidos no volume `mongo-data`                             |
-| `app`   | build do `Dockerfile` | `3000`  | sobe só depois do Mongo ficar saudável; healthcheck em `/api/health` |
-
-Comandos úteis:
-
-```bash
-docker compose logs -f app                       # logs (JSON estruturado)
-docker compose down                              # para os serviços (mantém os dados)
-docker compose down -v                           # para e APAGA os dados
-docker compose up -d --build                     # atualiza após um git pull
-APP_PORT=8080 MONGO_PORT=27018 docker compose up -d   # outras portas, se 3000/27017 estiverem ocupadas
-```
-
-> **HTTPS / produção:** o compose define `COOKIE_SECURE=false` para funcionar em `http://localhost`. Ao publicar
-> atrás de HTTPS (proxy reverso como Caddy, Nginx ou Traefik), defina `COOKIE_SECURE=true` e não exponha a porta
-> do MongoDB.
-
-### Só a imagem
-
-```bash
-docker build -t fluxo .
-docker run -p 3000:3000 -e MONGODB_URI="mongodb+srv://usuario:senha@cluster/fluxo" fluxo
-```
-
-A imagem usa o build _standalone_ do Next.js sobre `node:24-alpine`, roda como usuário sem privilégios e não inclui
-código de testes nem dependências de desenvolvimento.
+> [!TIP]
+> Não é preciso instalar Android Studio nem Xcode para gerar builds: o **EAS Build** compila o app na nuvem. Veja
+> [Build e distribuição](#build-e-distribuição-eas).
 
 ---
 
-## Desenvolvimento local
-
-### Pré-requisitos
-
-- Node.js **20.9+** (o projeto usa Node 24)
-- MongoDB 6+ — via Docker, instalação local, MongoDB Atlas ou o script `db:local` (sem Docker)
-
-### Passo a passo
+## Como rodar
 
 ```bash
-git clone https://github.com/lucasSlv/fluxo.git
-cd fluxo
-npm install
-cp .env.example .env.local
+# 1. Clone o repositório
+git clone https://github.com/Gabriellsa7/fluxo-mobile.git
+cd fluxo-mobile
 
-# MongoDB — escolha uma opção:
-docker compose up -d mongo     # só o banco, via Docker
-npm run db:local               # sem Docker: mongod local persistido em ./.mongo-data
+# 2. Instale as dependências
+yarn install
 
-npm run dev                    # http://localhost:3000
+# 3. Configure as variáveis de ambiente
+cp .env.example .env
+# edite o .env e defina EXPO_PUBLIC_BASE_URL
+
+# 4. Inicie o servidor de desenvolvimento
+npx expo start
 ```
 
-Cada usuário começa sem dados: cadastre contas (com saldo inicial) e registre movimentações. Categorias padrão são
-criadas automaticamente no cadastro.
+Com o servidor rodando, escolha onde abrir o app:
 
-### Dados de demonstração (opcional)
+| Tecla | Abre em                                              |
+| ----- | ---------------------------------------------------- |
+| `a`   | Emulador Android                                     |
+| `i`   | Simulador iOS (somente macOS)                        |
+| `w`   | Navegador (web)                                      |
+| QR    | Celular, escaneando o QR code com o Expo Go ou a câmera |
 
-```bash
-npm run seed:demo
-```
-
-Cria **somente** o usuário `demo@fluxo.test` (senha `demo12345`) com ~6 meses de histórico: salário e contas
-recorrentes, despesas variáveis, cartão com compras parceladas e faturas pagas, financiamento, caixinhas, objetivos e
-limites. O seed usa os mesmos services da aplicação (as regras de negócio são aplicadas) e, ao rodar de novo, recria
-apenas esse usuário. Por ter senha pública, ele é **bloqueado quando `NODE_ENV=production`**.
+> [!IMPORTANT]
+> Depois de alterar `babel.config.js`, `metro.config.js`, `tailwind.config.js` ou o `.env`, reinicie o servidor
+> limpando o cache: `npx expo start --clear`.
 
 ---
 
 ## Variáveis de ambiente
 
-Copie `.env.example` para `.env.local` (desenvolvimento) ou configure no seu provedor/compose. Só **`MONGODB_URI`** é
-obrigatória para iniciar a aplicação.
+Copie o `.env.example` para `.env`. O `.env` está no `.gitignore` e nunca deve ser commitado.
 
-| Variável                  | Obrigatória | Padrão             | Descrição                                                                                                                  |
-| ------------------------- | ----------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------- |
-| `MONGODB_URI`             | **sim**     | —                  | String de conexão. Ex.: `mongodb://127.0.0.1:27017/fluxo` ou `mongodb+srv://usuario:senha@cluster.xxxxx.mongodb.net/fluxo` |
-| `SESSION_TTL_HOURS`       | não         | `12`               | Duração da sessão em horas                                                                                                 |
-| `LOG_LEVEL`               | não         | `info`             | `debug`, `info`, `warn` ou `error`                                                                                         |
-| `BRAPI_API_KEY`           | não         | —                  | Token da brapi para consultar cotações além de PETR4, MGLU3, VALE3 e ITUB4.                                                |
-| `COOKIE_SECURE`           | não         | `true` em produção | `false` só para rodar o build de produção via HTTP (ex.: compose local)                                                    |
-| `ALLOW_DEMO_SEED`         | não         | —                  | `true` libera o `seed:demo` com `NODE_ENV=production` (não recomendado)                                                    |
-| `APP_PORT` / `MONGO_PORT` | não         | `3000` / `27017`   | Portas publicadas pelo `docker-compose.yml`                                                                                |
+| Variável               | Obrigatória | Descrição                                                         |
+| ---------------------- | ----------- | ----------------------------------------------------------------- |
+| `EXPO_PUBLIC_BASE_URL` | **sim**     | URL base da API consumida pelo app (ex.: `https://api.exemplo.com`) |
 
-`NODE_ENV` é definido automaticamente pelo Next.js (`next build`/`next start`) e pela imagem Docker.
+> [!WARNING]
+> Variáveis com o prefixo `EXPO_PUBLIC_` são **embutidas no bundle do app** e ficam visíveis para quem inspecionar o
+> aplicativo. Nunca coloque segredos (tokens privados, chaves de API sensíveis) nelas.
 
-**MongoDB Atlas:** crie um cluster, um usuário de banco e libere em _Network Access_ o IP de onde a aplicação roda.
-Inclua o nome do banco no caminho da URI (`/fluxo`).
-
-**Cotações:** configure `BRAPI_API_KEY` em `.env.local` no desenvolvimento, no `.env` do Docker Compose ou nas
-variáveis de ambiente do provedor. A cotação pode ter atraso. Se estiver indisponível, a carteira exibe o valor
-atual informado no cadastro.
+Ao rodar no **celular físico**, `localhost` aponta para o próprio celular, e não para o seu computador. Para acessar
+uma API local, use o IP do computador na rede (ex.: `http://192.168.0.10:3000`).
 
 ---
 
 ## Scripts
 
-| Script                         | Descrição                                                                    |
-| ------------------------------ | ---------------------------------------------------------------------------- |
-| `npm run dev`                  | Servidor de desenvolvimento                                                  |
-| `npm run build` / `npm start`  | Build e servidor de produção                                                 |
-| `npm test`                     | Testes unitários e de integração (usa MongoDB em memória, nunca o seu banco) |
-| `npm run test:watch`           | Testes em modo observação                                                    |
-| `npm run typecheck`            | Verificação de tipos                                                         |
-| `npm run lint`                 | ESLint                                                                       |
-| `npm run db:local`             | MongoDB local sem Docker                                                     |
-| `npm run seed:demo`            | Usuário de demonstração                                                      |
-| `docker compose up -d --build` | Aplicação completa em containers                                             |
+| Comando              | Descrição                                       |
+| -------------------- | ----------------------------------------------- |
+| `yarn start`         | Inicia o servidor de desenvolvimento do Expo    |
+| `yarn android`       | Inicia e abre no emulador/dispositivo Android   |
+| `yarn ios`           | Inicia e abre no simulador iOS                  |
+| `yarn web`           | Inicia e abre no navegador                      |
+| `yarn lint`          | Roda o ESLint                                   |
+| `npx tsc --noEmit`   | Verifica os tipos do TypeScript                 |
+| `npx expo-doctor`    | Diagnostica problemas de dependências e config  |
+| `npx expo install <pacote>` | Instala um pacote na versão compatível com o SDK |
+
+> [!NOTE]
+> Para adicionar dependências, use sempre `npx expo install <pacote>` em vez de `yarn add`. Ele escolhe a versão
+> compatível com o Expo SDK do projeto.
 
 ---
 
 ## Arquitetura
 
+```text
+fluxo-mobile/
+├── src/
+│   ├── app/                        # 🧭 Rotas (Expo Router): cada arquivo é uma tela
+│   │   ├── _layout.tsx             #    layout raiz: CSS global + providers + Stack
+│   │   └── index.tsx               #    tela inicial
+│   ├── api/                        # 🌐 Um arquivo por endpoint (criada com os primeiros endpoints)
+│   ├── components/
+│   │   └── additional-providers/   # 🧩 QueryClient e providers globais do app
+│   ├── config/
+│   │   └── axios/                  # 🔌 httpClient, token e interceptors
+│   ├── constants/                  # 📌 ENVS e constantes globais
+│   ├── helpers/
+│   │   └── react-query/            # ⚙️ Geradores de hooks (query, mutation, infinite)
+│   ├── interfaces/                 # 🧾 Tipos compartilhados
+│   └── global.css                  # 🎨 Diretivas do Tailwind (NativeWind)
+├── assets/                         # Ícones, splash e imagens
+├── app.json                        # Configuração do Expo
+├── babel.config.js                 # Preset do Expo + NativeWind
+├── metro.config.js                 # Bundler com NativeWind
+└── tailwind.config.js              # Tema e preset do NativeWind
 ```
-src/
-├── app/
-│   ├── (auth)/            login e cadastro
-│   ├── (app)/             área autenticada (uma pasta por módulo; _components = client components da página)
-│   └── api/               exportações CSV e anexos
-├── components/
-│   ├── ui/                primitivos (Button, Card, Field, Modal, MoneyInput, Progress, Badge…)
-│   ├── layout/            sidebar, topbar, navegação mobile, modal global de nova movimentação
-│   ├── dashboard/         gráficos e ilustrações do dashboard
-│   ├── reports/           gráficos dos relatórios
-│   └── finance/           componentes de domínio (formulário de movimentação, filtros de período…)
-├── modules/<domínio>/     schemas.ts (Zod) · service.ts (regras + persistência) · actions.ts (Server Actions) · rules.ts (regras puras)
-│   └── ledger/            regras de contabilização compartilhadas
-├── models/                schemas Mongoose e índices
-├── lib/                   conexão, erros, logger, dinheiro, datas, período, constantes
-├── hooks/                 useAction (execução de Server Actions com feedback)
-└── proxy.ts               checagem otimista de sessão
+
+### Princípios
+
+- **Rotas só orquestram.** Tudo que é tela fica em `src/app/`; componentes, hooks e utilitários ficam fora dela.
+- **Um arquivo por endpoint.** Cada chamada da API mora em `src/api/` (ou em `api/` dentro de uma feature) e exporta a
+  função e o hook pronto para usar.
+- **Um único cliente HTTP.** Toda requisição passa pelo `httpClient`, que centraliza a URL base, o token e o tratamento
+  de erros.
+- **Native-first.** As telas são pensadas primeiro para Android e iOS, com cuidado com desempenho e com o que existe em
+  cada plataforma.
+- **Continuous Native Generation.** As pastas `ios/` e `android/` são geradas pelo Expo e não são editadas à mão:
+  configurações nativas ficam no `app.json` e em config plugins.
+
+### Fluxo de dados
+
+```mermaid
+flowchart LR
+    T[Tela] -->|useGetX / useCreateX| H[Hook gerado<br/>generateReactQuery]
+    H --> Q[(Cache do<br/>React Query)]
+    H -->|queryFn| F[Função da API<br/>src/api]
+    F --> C[httpClient<br/>Axios]
+    C -->|interceptors| API[(API do Fluxo)]
 ```
 
-**Princípios**
+---
 
-- **Camadas separadas**: páginas apenas orquestram; regras de negócio ficam em `modules/*/service.ts`; regras puras
-  (testáveis sem banco) em `rules.ts`; componentes nunca acessam models diretamente.
-- **Isolamento por usuário**: todo service recebe `userId` (resolvido da sessão, nunca do payload) e o inclui em
-  todas as queries; toda referência vinda do cliente (conta, categoria, cartão…) é verificada com `assertOwned`.
-- **Server Actions padronizadas**: `authedAction` resolve o usuário, renova a sessão quando necessário, valida com Zod
-  e devolve um `ActionResult` serializável (`{ ok, data }` ou `{ ok: false, code, error, fieldErrors }`).
-- **Erros padronizados** (`AppError` com códigos `VALIDATION`, `UNAUTHORIZED`, `NOT_FOUND`, `CONFLICT`,
-  `RATE_LIMITED`…) e **logs estruturados** em JSON.
-- **Renderização dinâmica**: todos os dados são por usuário, então as páginas são renderizadas por requisição.
+## Padrões de código
 
-Detalhes adicionais em [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+### Requisições HTTP (Axios)
+
+O cliente fica em [`src/config/axios`](src/config/axios). Ele usa `EXPO_PUBLIC_BASE_URL` como URL base e registra
+interceptors que:
+
+- transformam respostas com `data.errors` em erro;
+- colocam uma mensagem legível em `error.message`: a mensagem da API, `"Erro na solicitação!"` ou
+  `"Erro de conexão."`;
+- chamam a ação registrada com `setUnauthorizedHandler()` quando a API responde **401** ou **403**.
+
+```ts
+import { setTokenHttpClient } from '@/config/axios';
+import { setUnauthorizedHandler } from '@/config/axios/interceptors';
+
+// Depois do login
+setTokenHttpClient(token);
+
+// Logout automático quando a sessão expira
+setUnauthorizedHandler(() => {
+  setTokenHttpClient(undefined);
+  router.replace('/login');
+});
+```
+
+### Busca de dados (React Query)
+
+Cada endpoint vira um arquivo em `src/api/` com: a **chave**, a **função** que chama a API, o **hook** gerado e, se
+precisar, uma função de **invalidação**.
+
+```ts
+// src/api/get-account-by-id.ts
+import { queryClient } from '@/components/additional-providers';
+import { httpClient } from '@/config/axios';
+import { generateReactQuery } from '@/helpers/react-query';
+
+export const GET_ACCOUNT_BY_ID_KEY = 'GET_ACCOUNT_BY_ID_KEY';
+
+interface GetAccountByIdParams {
+  id: string;
+}
+
+export interface GetAccountByIdResponse {
+  _id: string;
+  name: string;
+  balance: number;
+}
+
+export const getAccountById = async (
+  params: GetAccountByIdParams,
+): Promise<GetAccountByIdResponse> => {
+  const path = `/accounts/${params.id}`;
+
+  try {
+    return (await httpClient.get(path)).data;
+  } catch {
+    throw new Error(path);
+  }
+};
+
+export const invalidateGetAccountById = (params?: GetAccountByIdParams) => {
+  queryClient.invalidateQueries({
+    queryKey: params ? [GET_ACCOUNT_BY_ID_KEY, params] : [GET_ACCOUNT_BY_ID_KEY],
+  });
+};
+
+export const useGetAccountById = generateReactQuery<
+  GetAccountByIdResponse,
+  GetAccountByIdParams
+>(GET_ACCOUNT_BY_ID_KEY, getAccountById);
+```
+
+Na tela:
+
+```tsx
+const { data, isLoading, error } = useGetAccountById({ id }, { enabled: !!id });
+```
+
+Os geradores disponíveis em [`src/helpers/react-query`](src/helpers/react-query) são:
+
+| Gerador                            | Para                                   | Prefixo do arquivo |
+| ---------------------------------- | -------------------------------------- | ------------------ |
+| `generateReactQuery`               | Leituras (`GET`)                       | `get-`             |
+| `generateReactQueryMutation`       | Escritas (`POST`, `PUT`, `DELETE`)     | `post-`, `put-`, `delete-` |
+| `generateReactQueryInfinityScroll` | Listas paginadas com scroll infinito   | `get-`             |
+
+### Estilização (NativeWind)
+
+Use classes do Tailwind direto no `className` dos componentes nativos:
+
+```tsx
+<View className="flex-1 items-center justify-center bg-white">
+  <Text className="text-xl font-bold text-blue-500">Olá, Fluxo!</Text>
+</View>
+```
+
+O tema (cores, fontes, espaçamentos) é estendido em [`tailwind.config.js`](tailwind.config.js).
 
 ---
 
-## Modelo de dados
+## Build e distribuição (EAS)
 
-| Coleção                  | Campos principais                                                                                                                                                                                                                                | Índices relevantes                                                                                                                                 |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `users`                  | name, email, passwordHash, preferences (moeda, formato de data, fuso, limiares, antecedência)                                                                                                                                                    | email único                                                                                                                                        |
-| `sessions`               | userId, tokenHash, expiresAt, userAgent, ip, lastUsedAt                                                                                                                                                                                          | tokenHash único, **TTL** em expiresAt                                                                                                              |
-| `ratelimits`             | key, count, expiresAt                                                                                                                                                                                                                            | key único, TTL                                                                                                                                     |
-| `accounts`               | name, type, institution, initialBalance, color, archived                                                                                                                                                                                         | (userId, archived, name)                                                                                                                           |
-| `categories`             | name, kind, icon, color, parentId, system, archived                                                                                                                                                                                              | único parcial (userId, kind, parentId, name)                                                                                                       |
-| `budgets`                | categoryId, month (`YYYY-MM`), limit                                                                                                                                                                                                             | único (userId, month, categoryId)                                                                                                                  |
-| `transactions`           | kind, description, amount, date, dueDate, paidAt, status, categoryId, accountId, toAccountId, creditCardId, invoiceMonth, savingsBoxId, debtId, recurrenceId, occurrenceDate, overridden, installment, paymentMethod, nature, notes, attachments | por usuário+data, tipo/status, conta, categoria, vencimento, cartão+fatura; **único parcial (recurrenceId, occurrenceDate)**; texto em description |
-| `recurrences`            | kind, description, amount, categoryId, accountId, frequency, startDate, endDate, dueDay, status, generatedUntil                                                                                                                                  | (userId, status)                                                                                                                                   |
-| `creditcards`            | name, institution, limit, closingDay, dueDay, color, defaultAccountId                                                                                                                                                                            | (userId, archived)                                                                                                                                 |
-| `debts`                  | name, creditor, kind, totalAmount, installmentsCount, installmentAmount, paidBefore, interestRate, contractDate, firstDueDate, accountId, status                                                                                                 | (userId, status)                                                                                                                                   |
-| `savingsboxes`           | name, target, color, icon                                                                                                                                                                                                                        | (userId, archived)                                                                                                                                 |
-| `investments`            | name, kind, institution, ticker, quantity, averagePrice, investedAmount, currentAmount, startDate, maturityDate, liquidity, status, notes                                                                                                        | (userId, status, kind)                                                                                                                             |
-| `goals`                  | name, description, target, startDate, targetDate, priority, category, status, savingsBoxId, contributions[]                                                                                                                                      | (userId, status)                                                                                                                                   |
-| `auditlogs`              | entity, entityId, action, before, after                                                                                                                                                                                                          | (userId, entity, entityId, createdAt)                                                                                                              |
-| `attachments.*` (GridFS) | arquivo + metadata (userId, transactionId)                                                                                                                                                                                                       | —                                                                                                                                                  |
-
-Todos os documentos de domínio possuem `userId`.
-
----
-
-## Regras de contabilização
-
-Todo dinheiro que se move é um documento em `transactions`, discriminado por `kind`. Dashboard, relatórios, extratos e
-insights usam as **mesmas funções** de `src/modules/ledger`.
-
-| kind                                     | Efeito no saldo da conta          | Receita/despesa?            |
-| ---------------------------------------- | --------------------------------- | --------------------------- |
-| `income`                                 | + conta (quando paga)             | Receita                     |
-| `expense` (conta)                        | − conta (quando paga)             | Despesa                     |
-| `expense` (cartão)                       | nenhum — vira obrigação na fatura | Despesa, na data da parcela |
-| `transfer`                               | − origem, + destino               | **Não**                     |
-| `card_payment`                           | − conta, quita a fatura           | **Não** (liquidação)        |
-| `savings_deposit` / `savings_withdrawal` | − / + conta, + / − caixinha       | **Não**                     |
-
-- **Valores em centavos inteiros** — nada de ponto flutuante; parcelamentos distribuem o resto do arredondamento na
-  1ª parcela, e a soma sempre bate com o total.
-- **Previsto × realizado**: `pending` é previsto, `paid` é realizado, `cancelled` é ignorado. **Atrasado** é derivado
-  (`pending` com vencimento anterior a hoje), nunca gravado.
-- **Cartão sem dupla contagem**: a compra é a despesa; o pagamento da fatura só liquida a obrigação. Faturas são
-  derivadas de compras e pagamentos (sem estado duplicado). Compras no dia do fechamento ou depois caem na fatura
-  seguinte.
-- **Saldo da conta** = saldo inicial + efeitos das transações pagas.
-  **Saldo previsto** = saldo atual + receitas pendentes − despesas pendentes (de conta) até o fim do período.
-  **Patrimônio** = contas + caixinhas − faturas em aberto − saldo devedor das dívidas.
-- **Recorrências no cartão**: cada ocorrência é uma compra à vista na fatura correspondente à data da cobrança.
-  Fica **prevista** até a data chegar e então é efetivada — só a partir daí consome limite e entra como despesa
-  realizada. Nunca debita conta; o pagamento é feito pela fatura.
-- **Saldos iniciais**: contas e caixinhas aceitam saldo inicial (dinheiro que já existia antes do cadastro). Ele entra
-  no saldo e no patrimônio, mas não é receita, despesa nem saída de outra conta.
-- **Recorrências idempotentes**: as datas são geradas por uma função pura e determinística e gravadas com upsert
-  `$setOnInsert` sobre um índice único `(recurrenceId, occurrenceDate)`. Reprocessar (inclusive em paralelo) nunca
-  duplica; ocorrências canceladas ou editadas individualmente nunca são recriadas ou sobrescritas. "Alterar todas as
-  próximas" afeta apenas ocorrências futuras, pendentes e não editadas.
-- **Exclusões consistentes**: ocorrência de recorrência é cancelada (não apagada); parcela de cartão exclui a compra
-  inteira; parcelas de dívida são geridas pela dívida; contas/categorias/cartões com histórico são arquivados.
-- **Datas e fusos**: datas de calendário são "date-only" (meia-noite UTC do dia); "hoje" é calculado no fuso do
-  usuário (padrão `America/Sao_Paulo`). Somar meses respeita o fim do mês (31/01 + 1 mês = 28/02).
-- **Histórico**: criações, edições, mudanças de status e exclusões relevantes ficam em `auditlogs` e aparecem na
-  página de detalhe da movimentação.
-
----
-
-## Segurança
-
-- Senhas com **Argon2id** (parâmetros OWASP); mensagem de login genérica e tempo de resposta equalizado quando o
-  e-mail não existe.
-- Sessão: token aleatório de 32 bytes em cookie `httpOnly`, `SameSite=Lax` e `Secure` em produção. No banco fica
-  apenas o **SHA-256** do token, com expiração de **12 horas** e índice TTL.
-- **Renovação segura**: após metade da vida útil, uma mutação rotaciona o token e invalida o anterior.
-- Logout invalida a sessão no banco; é possível encerrar sessões individualmente ou todas as outras; trocar a senha
-  encerra as demais sessões.
-- **Rate limiting** persistido no MongoDB para login (por IP e por e-mail), cadastro e troca de senha.
-- Proteção de rotas: `proxy.ts` faz a checagem otimista; a validação real acontece no servidor em toda página, Server
-  Action e Route Handler.
-- Validação com Zod no servidor para toda entrada; saldos e permissões **nunca** são calculados a partir de dados
-  enviados pelo cliente.
-- **Exclusão de conta**: exige a senha atual e a palavra `EXCLUIR`; remove todos os documentos do usuário (inclusive
-  anexos no GridFS e sessões) e libera o e-mail para um novo cadastro.
-- Anexos: tipos permitidos (PDF, PNG, JPG, WEBP), limite de 5 MB, nome sanitizado e acesso restrito ao dono.
-
----
-
-## Testes
+Os builds são feitos na nuvem com o [EAS](https://docs.expo.dev/eas/), sem precisar de Android Studio ou Xcode na
+máquina.
 
 ```bash
-npm test
+# Login na conta Expo
+npx eas-cli@latest login
+
+# Configuração inicial (gera o eas.json)
+npx eas-cli@latest build:configure
+
+# Development build (necessário ao usar bibliotecas com código nativo fora do Expo Go)
+npx eas-cli@latest build --profile development --platform android
+
+# Build de produção
+npx eas-cli@latest build --profile production --platform all
+
+# Envio para as lojas
+npx eas-cli@latest submit --platform android
+npx eas-cli@latest submit --platform ios
+
+# Atualização over-the-air (só JavaScript e assets)
+npx eas-cli@latest update --branch production --message "Descrição da atualização"
 ```
 
-Os testes sobem um MongoDB em memória (replica set) — não é preciso ter Mongo instalado e o banco real nunca é usado.
-
-- **Unitários**: dinheiro (parse, formatação, parcelamento), datas e fusos, períodos, efeitos no saldo, agenda de
-  recorrências, faturas de cartão, limiares de orçamento, projeção de objetivos e insights.
-- **Integração** (services + MongoDB): consistência entre a agregação e a regra pura de saldo, transferências e
-  caixinhas fora de receitas/despesas, cartão sem dupla contagem e limite disponível, recorrências idempotentes
-  (inclusive concorrência), edição de uma/todas as ocorrências e cancelamento, dívidas com amortização e quitação,
-  limites com subcategorias e cartão, cadastro/login/rate limit/troca de senha e **isolamento entre usuários**.
-
----
-
-## API (Route Handlers)
-
-Exceto `/api/health`, todas exigem sessão (401 sem ela) e retornam erros com o status HTTP correspondente.
-
-| Método | Rota                                | Descrição                                                                                                         |
-| ------ | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `GET`  | `/api/export/transactions`          | CSV das movimentações (aceita os mesmos filtros da listagem; `;` como separador, BOM UTF-8, decimais com vírgula) |
-| `GET`  | `/api/export/report`                | CSV de resumo do período (`?month=`, `?year=` ou `?from=&to=`)                                                    |
-| `POST` | `/api/transactions/:id/attachments` | Upload de comprovante (multipart, campo `file`)                                                                   |
-| `GET`  | `/api/attachments/:fileId`          | Download/visualização do comprovante                                                                              |
-| `GET`  | `/api/health`                       | Saúde da aplicação e do MongoDB (**pública**, sem dados; usada pelo healthcheck)                                  |
-
-As demais operações são **Server Actions** em `src/modules/*/actions.ts`.
-
----
-
-## Decisões de produto
-
-- **Competência**: receitas e despesas são contabilizadas pela data da movimentação (no cartão, pela data de cada
-  parcela), e não pela data do pagamento.
-- **Compras no cartão** nascem como efetivadas (a obrigação existe) e consomem o limite até a fatura ser paga.
-- **Parcelas de dívida** são despesas pendentes na categoria "Dívidas"; parcelas pagas antes do cadastro entram no
-  valor pago sem alterar saldos de conta.
-- **Investimentos** são acompanhados em uma carteira própria. O cadastro não gera movimentações e suas posições
-  não entram no patrimônio do Dashboard.
-- **Listagem de movimentações**: sem filtros, mostra até o fim do mês atual; lançamentos futuros ficam em
-  "A pagar/receber" ou via filtro de datas.
-- **Insights** só aparecem com dados suficientes; durante um mês em andamento, comparações do tipo "gastou menos" são
-  omitidas por serem enganosas.
-- **Gastos extraordinários**: despesas avulsas (não recorrentes nem parceladas) de pelo menos 3× a mediana do período e
-  no mínimo R$ 100.
-- **PDF**: gerado pela impressão do navegador com folha de estilo própria (sidebar e controles ocultos).
-
----
-
-## Deploy
-
-**Com Docker (VPS, Railway, Render, Fly.io…)**
-
-1. Use o `Dockerfile` do repositório (ou `docker compose up -d --build` em um servidor).
-2. Defina `MONGODB_URI` apontando para um MongoDB com autenticação (ex.: Atlas).
-3. Sirva via **HTTPS** com `COOKIE_SECURE=true` (padrão em produção).
-4. Healthcheck: `GET /api/health` (200 quando o banco está acessível, 503 caso contrário).
-
-**Sem Docker (Vercel ou Node)**
-
-1. Defina `MONGODB_URI` nas variáveis de ambiente do provedor.
-2. `npm run build && npm start` (na Vercel, o build é automático).
-
-Os índices são criados pelo Mongoose na primeira conexão; em bases grandes, prefira criá-los antes do deploy.
+> [!NOTE]
+> O **Expo Go** só inclui os módulos nativos que já vêm com ele. Ao adicionar uma biblioteca com código nativo, gere
+> um **development build** (`npx expo run:android`, `npx expo run:ios` ou `eas build --profile development`).
 
 ---
 
 ## Roadmap
 
-- Importação de extratos (OFX/CSV)
-- Múltiplas moedas com conversão
-- Notificações por e-mail de vencimentos
-- Metas de orçamento sugeridas a partir do histórico
-- Modo escuro
+### Base do projeto
+
+- [x] Expo Router com TypeScript strict e rotas tipadas
+- [x] Cliente HTTP (Axios) com interceptors
+- [x] React Query com geradores de hooks
+- [x] NativeWind (Tailwind CSS)
+- [x] ESLint
+- [ ] Autenticação (login, cadastro e sessão com armazenamento seguro)
+- [ ] Design system (botões, inputs, cards, modais e toasts)
+- [ ] Navegação por abas
+- [ ] Testes automatizados
+- [ ] CI no GitHub Actions (lint e typecheck)
+- [ ] Configuração do EAS (`eas.json`) e builds de preview
+
+### Funcionalidades
+
+- [ ] Dashboard
+- [ ] Movimentações
+- [ ] Contas e carteiras
+- [ ] Categorias e limites mensais
+- [ ] Recorrências
+- [ ] Cartões de crédito e faturas
+- [ ] Dívidas
+- [ ] Objetivos e caixinhas
+- [ ] Investimentos
+- [ ] Calendário
+- [ ] Relatórios
+- [ ] Configurações
+
+### Recursos nativos
+
+- [ ] Login com biometria
+- [ ] Notificações push de vencimentos
+- [ ] Anexo de comprovantes pela câmera
+- [ ] Modo escuro
+- [ ] Cache offline
 
 ---
 
 ## Contribuindo
 
-Contribuições são muito bem-vindas! Leia o [CONTRIBUTING.md](CONTRIBUTING.md) para o fluxo de trabalho, as
-convenções do código e como rodar os testes. Vulnerabilidades devem ser reportadas de forma privada, conforme o
-[SECURITY.md](SECURITY.md).
+Contribuições são muito bem-vindas! O fluxo para subir alterações é:
+
+1. Crie uma branch a partir da `main` no formato `<tipo>/<descrição>`, por exemplo `feat/dashboard-screen` ou
+   `fix/login-crash`.
+2. Separe os commits por responsabilidade e use [Conventional Commits](https://www.conventionalcommits.org/) em
+   inglês: `feat:`, `fix:`, `chore:`, `refactor:`, `docs:`, `test:` ou `style:`.
+3. Antes de subir, rode `yarn lint` e `npx tsc --noEmit`.
+4. Abra um Pull Request para a `main` com título e descrição em inglês, incluindo um resumo, a lista de mudanças e como
+   testar.
+
+As regras completas estão no [AGENTS.md](AGENTS.md).
+
+---
 
 ## Licença
 
-[MIT](LICENSE) © lucasSlv
+Distribuído sob a licença [MIT](LICENSE).
+
+<div align="center">
+
+Feito com 💚 por [Gabriel Santana](https://github.com/Gabriellsa7)
+
+</div>
